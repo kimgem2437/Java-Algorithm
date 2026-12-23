@@ -9,21 +9,17 @@ class Solution {
             
             char c = s.charAt(i);
             
-            if(st.isEmpty()){
+            if(st.isEmpty() || c == '('){
                 st.push(c);
-            } else if(!st.isEmpty() && c == ')' && st.peek() == '('){
+            } else if(c == ')' && !st.isEmpty() && st.peek() == '('){
                 st.pop();
-            } else {
-                st.push(c);
             }
-            
         }
         
         if(!st.isEmpty()){
             return false;
-        } else {
-            return true;
         }
-       
+        
+        return true;
     }
 }
