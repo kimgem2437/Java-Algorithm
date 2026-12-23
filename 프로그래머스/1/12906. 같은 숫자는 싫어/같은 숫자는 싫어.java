@@ -1,25 +1,25 @@
+import java.util.*;
+
 public class Solution {
-	public int[] solution(int[] arr) {
-	
-		int cnt = 1;
-		
-		for(int i = 1; i < arr.length; i++) {
-			if(arr[i] != arr[i-1]) {
-				cnt++;
-			}
-		}
-		
-		int[] num = new int[cnt];
-		
-		int idx = 0;
-		num[idx++] = arr[0];
-		
-		for(int i = 1; i < arr.length; i++) {
-			if(arr[i] != arr[i-1]) {
-				num[idx++] = arr[i];
-			}
-		}
-		
-		return num;
-	}
+    public int[] solution(int[] arr) {
+        Deque<Integer> deq = new LinkedList<>();
+        
+        for(int i = 0; i < arr.length; i++){
+            if(!deq.isEmpty() && deq.peekLast() != arr[i]){
+                deq.offer(arr[i]);
+            } else if(deq.isEmpty()){
+                deq.offer(arr[i]);
+            }
+        }
+        
+        int[] answer = new int[deq.size()];
+        int idx = 0;
+        while(!deq.isEmpty()){
+            answer[idx] = deq.pop();
+            idx++;
+        }
+        
+        return answer;
+        
+    }
 }
