@@ -2,43 +2,41 @@ import java.util.*;
 
 class Solution {
     public int solution(int[] priorities, int location) {
-
-        int result = 0;
-        Queue<int[]> que = new LinkedList<>();
+        Queue<Integer> que = new LinkedList<>();
+        Queue<Integer> idx = new LinkedList<>();
+        int index = 0;
         
-        for(int i = 0; i < priorities.length; i++){
-            que.offer(new int[]{priorities[i] , i});
+        for(int q : priorities){
+            que.offer(q);
+            idx.offer(index++);
         }
+        
+        int answer = 0;
         
         while(!que.isEmpty()){
+                int q = que.poll();
+                int id = idx.poll();
+                boolean isok = false;
             
-            int[] x = que.poll();
-            int pro = x[0];
-            int index = x[1];
-            
-            boolean high = false;
-            
-            for(int[] nums : que) {
-                
-                int next = nums[0];
-                
-                if(next > pro){
-                    high = true;
-                    break;
+                for(int x : que){
+                    if(x > q){
+                        isok = true;
+                        break;
+                    }
                 }
-            }
             
-            if(high){
-                que.offer(x);
-            } else {
-                result++;
-                
-                if(index == location){
-                    return result;
+                if(isok){
+                    que.offer(q);
+                    idx.offer(id);
+                } else {
+                    answer++;
+                    if(location == id){
+                        return answer;
+                    }
                 }
-            }
-        }
+         }
         
-        return result;
+        
+        return answer;
     }
 }
