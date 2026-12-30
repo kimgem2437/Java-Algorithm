@@ -3,33 +3,26 @@ import java.util.*;
 class Solution {
     public int[] solution(int[] prices) {
         
-        int[] result = new int[prices.length];
-        
-        Queue<Integer> que = new LinkedList<>();
-        
-        for(int i = 0; i < prices.length; i++){
-            que.offer(prices[i]);
+        Queue<Integer> q = new LinkedList<>();
+        for(int i : prices){
+            q.offer(i);
         }
         
-        int index = 0;
-        
-        while(!que.isEmpty()){
-            
-            int num = que.poll();
+        int[] result = new int[prices.length];
+        int idx = 0;
+        while(!q.isEmpty()){
             int cnt = 0;
-            
-            for(int nums : que){
-                if(nums < num){
-                    cnt++;
+            int price = q.poll();
+            for(int num : q){
+                cnt++;
+                if(num < price){
                     break;
-                } else {
-                    cnt++;
                 }
             }
             
-            result[index] = cnt;
-            index++;
+            result[idx++] = cnt;
         }
+        
         
         return result;
     }
